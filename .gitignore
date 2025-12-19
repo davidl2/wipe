@@ -6,3 +6,7 @@
 wipe-*
 
 *.s
+
+*.exe
+*.o
+wipe

@@ -1,0 +1,106 @@
+.TH wipe 1 "3 Aug 1998" "DLL" "wipe manpage" \" -*- nroff -*-
+.SH NAME
+wipe \- erase file,  entirely and completely
+.SH SYNOPSIS
+.B wipe
+[\-h] [\-p 
+.I pattern
+] [\-r] [\-t] [\-l 
+.I length
+] [-1] [-d] [-c]
+.I file
+[
+.I file...
+]
+.SH DESCRIPTION
+.PP
+This manual page
+documents 
+.BR wipe .
+.B wipe
+wipes a file first with the inverse of 
+.I pattern
+(a 16-bit integer) and then with 
+.I pattern,
+which is,  by default,  0xA55A (1010010101011010).
+If told to do so,  
+.B wipe
+will also copy random data (from 
+.IR /dev/urandom ) 
+into the file,
+in a third pass.  In single-pass mode,  it wipes with just the given
+pattern,  or with random data or text as specified. 
+.LP
+.SH OPTIONS
+.TP
+.I \-p \-\-pattern
+Set the pattern (for the second pass)
+.TP
+.I \-l \-\-length
+Set the final length
+.TP
+.I \-c \-\-cluster-align
+Fill to the end of the last cluster the file occupies
+.TP
+.I \-h \-\-help
+Display help message on stdout; do nothing else
+.TP
+.I \-r \-\-random
+Wipe with random data
+.TP
+.I \-t \-\-text
+Wipe with randomly generated English text
+.TP
+.I \-1 \-\-single-pass
+Single-pass mode
+.TP
+.I \-d \-\-delete
+Rename, truncuate and unlink file after working with it.
+
+.SH EXAMPLE
+
+wipe -dr porno.gif
+
+wipe -tc letter.txt 
+
+should erase all traces of what you were looking at,  except what might
+be in memory.  For that,  you'll have to wipe the swapfile as well.  Some
+swapfiles (those on raw partitions) can only be wiped using 
+.BR dd(1) .
+
+.SH FILES
+.I /dev/urandom
+
+
+.SH BUGS
+Wipe does not work on a raw disk partition.  I have had some success with
+"wipe - | dd /dev/hd??", but the program is not set up to work with stdout;
+it logs user output there already.
+
+Wipe is highly dependent on the OS it runs on.  It calls 
+.B fflush(3) 
+and 
+.B fsync(2) 
+after every pass.  Under Linux, 
+.B fsync 
+blocks,  but it may not
+do anything on some systems.  Wipe probably doesn't do anything useful
+on journalled file-systems.  Under a DOS box in Windows,  wipe may not
+flush data between passes.
+
+See 
+.I ftp://ftp.sunet.se/pub/unix/security/secure_del.html 
+for more info
+on the theory of disk-wiping.  It should be fairly easy to write a shell
+script which calls Wipe and goes through the sequence of suggested steps
+detailed in that document,  but it probably won't be very helpful until
+.B wipe 
+can access raw partitions. 
+
+.SH AUTHOR
+David Lee Lambert <lamber45@egr.msu.edu>
+.SH SEE ALSO
+mkswap(8), dd(1), rm(1)
+    
+
+
