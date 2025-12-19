@@ -1,0 +1,5 @@
+#!/usr/bin/perl
+open WORDS, '/usr/dict/english';
+while (<WORDS>) {
+  if (m/^($1)ing$/) print "$1\n";
+}

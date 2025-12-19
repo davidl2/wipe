@@ -1,0 +1,30 @@
+#
+#
+CFLAGS = -O -DDOS
+#
+# select a C compiler -- others may work
+#
+CC     = tcc -Ig:/tc/include -Lg:/tc/lib
+#CC     = bcc
+#CC     = gcc
+#
+wipe.exe: wipe.obj
+	$(CC) $(CFLAGS) wipe.obj
+wipe.obj: wipe.c
+	$(CC) $(CFLAGS) -c wipe.c
+test: wipe.exe
+	copy COPYING dumb.tst
+	dir dumb.tst
+	wipe dumb.tst
+	dir dumb.tst
+	@echo Now look at dumb.tst to see if it was truly wiped...
+clean:
+	del *.bak
+	del dumb.tst
+	del *.obj
+	del *.s
+	del core
+	del *.swp
+#
+#	
+#
