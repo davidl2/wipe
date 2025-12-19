@@ -6,3 +6,6 @@
 wipe-*
 
 *.s
+*.obj
+*.dosbak
+*.exe

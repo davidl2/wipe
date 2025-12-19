@@ -1,17 +1,17 @@
 #
 #
-CFLAGS = -O -DDOS
+CFLAGS = -DDOS
 #
 # select a C compiler -- others may work
 #
-CC     = tcc -Ig:/tc/include -Lg:/tc/lib
-#CC     = bcc
+#CC     = tcc -Ig:/tc/include -Lg:/tc/lib
+CC     = bcc32 
 #CC     = gcc
 #
-wipe.exe: wipe.obj
-	$(CC) $(CFLAGS) wipe.obj
-wipe.obj: wipe.c
-	$(CC) $(CFLAGS) -c wipe.c
+wipe.exe: wipe.obj words.obj wiperand.obj textfill.obj 
+	$(CC) $(CFLAGS) wipe.obj words.obj wiperand.obj textfill.obj
+%.obj: %.c textfill.h wiperand.h
+	$(CC) $(CFLAGS) -c $<
 test: wipe.exe
 	copy COPYING dumb.tst
 	dir dumb.tst
